@@ -1,0 +1,13 @@
+con-ron: parse done: 20307 fold records — the file's 20306, 1 built-in prelude records synthesised; store 1738410 expression, 496 level, 120598 name nodes t=0.553s (parse 0.553s)
+con-ron: install 0/20307 inductive Eq t=0.573s
+con-ron: install 5000/20307 theorem Lean.Grind.Ring.intCast_pow t=0.771s
+con-ron: install 10000/20307 theorem induced_compose t=0.890s
+con-ron: install 15000/20307 theorem ContinuousLinearMap.addCommGroup._proof_9 t=1.044s
+con-ron: install 20000/20307 theorem _private.Tables.0.Cyclic.springM67._proof_1_1 t=1.178s
+con-ron: install done: 20307/20307 declarations installed, 19649 checks pending; store 1925738 expression (1925738 persistent), 1153 level, 121792 name nodes t=1.182s (install 0.629s)
+con-ron: check 5000/19649 definition Lean.Data.AC.removeNeutrals.loop t=1.784s
+con-ron: check 10000/19649 theorem ENNReal.ofReal_add t=2.485s
+con-ron: check 15000/19649 theorem LinearMap.mkContinuousOfExistsBound₂._proof_6 t=3.404s
+con-ron: check done: 19649/19649 t=78.177s (check 76.995s)
+con-ron: done: parse 0.553s, install 0.629s, check 76.995s, 1 worker t=78.177s
+con-ron: accepted 20306 declarations (--verified)

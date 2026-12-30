@@ -1,0 +1,238 @@
+theorem Cyclic.oddObstruction (a b c d e f g : Bool) (h₁ : Ne a b) (h₂ : Ne b c) (h₃ : Ne c d)
+  (h₄ : Ne d e) (h₅ : Ne e f) (h₆ : Ne f g) (h₇ : Ne g a) :
+  False :=
+  _
+
+theorem Cyclic.signed_flip (v : Array Int) (e : Cyclic.Side) :
+  Eq (Cyclic.signed v (Cyclic.Side.flip e)) (Neg.neg (Cyclic.signed v e)) :=
+  _
+
+theorem Cyclic.secant :
+  forall {a b K m x : Real} {f : Real → Real},
+  LT.lt a b → LE.le (OfNat.ofNat 0) K → Cyclic.Upper a b K f → LE.le m (f a) → LE.le m
+      (f b) →
+  Membership.mem (Set.Icc a b) x → LE.le
+    (HSub.hSub m
+      (HDiv.hDiv (HMul.hMul K (HPow.hPow (HSub.hSub b a) (OfNat.ofNat 2))) (OfNat.ofNat 8)))
+    (f x) :=
+  _
+
+theorem Cyclic.box :
+  forall {a b c h K : Real},
+  LT.lt (OfNat.ofNat 0) h → LE.le (OfNat.ofNat 0) K → (forall (F :
+      Real → Real → Real → Real),
+  (forall (y : Real),
+    Membership.mem (Set.Icc b (HAdd.hAdd b h)) y → (forall (z : Real),
+    Membership.mem (Set.Icc c (HAdd.hAdd c h)) z → Cyclic.Upper a (HAdd.hAdd a h) K
+      (fun (x : Real) => F x y z))) →
+  (forall (x : Real),
+    Membership.mem (Set.Icc a (HAdd.hAdd a h)) x → (forall (z : Real),
+    Membership.mem (Set.Icc c (HAdd.hAdd c h)) z → Cyclic.Upper b (HAdd.hAdd b h) K
+      (fun (y : Real) => F x y z))) →
+  (forall (x : Real),
+    Membership.mem (Set.Icc a (HAdd.hAdd a h)) x → (forall (y : Real),
+    Membership.mem (Set.Icc b (HAdd.hAdd b h)) y → Cyclic.Upper c (HAdd.hAdd c h) K
+      (fun (z : Real) => F x y z))) →
+  (forall (x : Real),
+    Or (Eq x a) (Eq x (HAdd.hAdd a h)) → (forall (y : Real),
+    Or (Eq y b) (Eq y (HAdd.hAdd b h)) → (forall (z : Real),
+    Or (Eq z c) (Eq z (HAdd.hAdd c h)) → LE.le
+      (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 3) K) (HPow.hPow h (OfNat.ofNat 2)))
+        (OfNat.ofNat 8)) (F x y z)))) →
+  (forall {x y z : Real},
+  Membership.mem (Set.Icc a (HAdd.hAdd a h)) x → Membership.mem (Set.Icc b (HAdd.hAdd b h)) y →
+  Membership.mem (Set.Icc c (HAdd.hAdd c h)) z → LE.le (OfNat.ofNat 0) (F x y z))) :=
+  _
+
+theorem Cyclic.assemble :
+  forall {m p q : Nat} {P : Cyclic.Patch m p q} {k₅ k₇ : Real},
+  Cyclic.Incidence P k₅ k₇ → (forall {d : Cyclic.Table},
+  Cyclic.Valid d → (forall {E : Fin m → Real},
+  Cyclic.Local d P E → LE.le
+    (HSub.hSub
+      (HAdd.hAdd (HMul.hMul (Nat.cast p) (Cyclic.coeff (Cyclic.Table.wp d) (Cyclic.Table.cap5 d)))
+        (HMul.hMul (Nat.cast q) (Cyclic.coeff (Cyclic.Table.wm d) (Cyclic.Table.cap7 d))))
+      (HDiv.hDiv
+        (HSub.hSub (HMul.hMul (Int.cast (Cyclic.Table.wp d)) k₅)
+          (HMul.hMul (Int.cast (Cyclic.Table.wm d)) k₇)) (OfNat.ofNat 100000000)))
+    (Finset.sum Finset.univ (fun (i : Fin m) => E i)))) :=
+  _
+
+theorem Cyclic.deletion :
+  forall {V F : Type 0} [inst._@.Deletion.133101008._hygCtx._hyg.4 : Fintype F]
+    [inst._@.Deletion.133101008._hygCtx._hyg.7 : DecidableEq F]
+    [inst._@.Deletion.133101008._hygCtx._hyg.10 : DecidableEq V] (corners : F → Finset V)
+    (E : F → Real) (pay : V → Real) (threshold : V → Real),
+  (forall (t : F), LE.le (OfNat.ofNat 0) (E t)) → (forall (v : V),
+    LE.le (pay v) (threshold v)) →
+  (forall (M : Finset V),
+  (forall (A : Finset V),
+    LE.le A M → (forall (t : F),
+      Membership.mem (Cyclic.used corners A) t → LT.lt (E t)
+        (Finset.sum (Inter.inter A (corners t)) (fun (v : V) => threshold v))) →
+    LE.le (Finset.sum A (fun (v : V) => pay v))
+      (Finset.sum (Cyclic.used corners A) (fun (x : F) => E x))) →
+  LE.le (Finset.sum M (fun (v : V) => pay v))
+    (Finset.sum (Cyclic.used corners M) (fun (x : F) => E x))) :=
+  _
+
+theorem Cyclic.springConstants :
+  And
+    (LE.le (OfScientific.ofScientific 7233073 Bool.true 8)
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 2))
+        (Cyclic.coeff (Cyclic.Table.wp Cyclic.spring) (Cyclic.Table.cap5 Cyclic.spring))))
+    (LE.le (OfScientific.ofScientific 5380590 Bool.true 8)
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 2))
+        (Cyclic.coeff (Cyclic.Table.wm Cyclic.spring) (Cyclic.Table.cap7 Cyclic.spring)))) :=
+  _
+
+theorem Cyclic.universalConstants :
+  And
+    (LE.le (OfScientific.ofScientific 28354797 Bool.true 8)
+      (HMul.hMul (OfNat.ofNat 10)
+        (Cyclic.coeff (Cyclic.Table.wp Cyclic.universal) (Cyclic.Table.cap5 Cyclic.universal))))
+    (LE.le (OfScientific.ofScientific 21041384 Bool.true 8)
+      (HMul.hMul (OfNat.ofNat 10)
+        (Cyclic.coeff (Cyclic.Table.wm Cyclic.universal) (Cyclic.Table.cap7 Cyclic.universal)))) :=
+  _
+
+theorem Cyclic.lengthConstants :
+  And
+    (LE.le (OfScientific.ofScientific 29105403 Bool.true 8)
+      (HMul.hMul (OfNat.ofNat 10)
+        (Cyclic.coeff (Cyclic.Table.wp Cyclic.lengths) (Cyclic.Table.cap5 Cyclic.lengths))))
+    (LE.le (OfScientific.ofScientific 20861077 Bool.true 8)
+      (HMul.hMul (OfNat.ofNat 10)
+        (Cyclic.coeff (Cyclic.Table.wm Cyclic.lengths) (Cyclic.Table.cap7 Cyclic.lengths)))) :=
+  _
+
+theorem Cyclic.shearConstants :
+  And
+    (LE.le (OfScientific.ofScientific 2155568 Bool.true 8)
+      (Cyclic.coeff (Cyclic.Table.wp Cyclic.shear) (Cyclic.Table.cap5 Cyclic.shear)))
+    (LE.le (OfScientific.ofScientific 1503926 Bool.true 8)
+      (Cyclic.coeff (Cyclic.Table.wm Cyclic.shear) (Cyclic.Table.cap7 Cyclic.shear))) :=
+  _
+
+theorem Cyclic.strictMargins :
+  And
+    (LT.lt
+      (HMul.hMul (OfScientific.ofScientific 110 Bool.true 2)
+        (OfScientific.ofScientific 113856 Bool.true 6))
+      (HAdd.hAdd (OfScientific.ofScientific 7233073 Bool.true 8)
+        (OfScientific.ofScientific 5380590 Bool.true 8)))
+    (And
+      (LT.lt
+        (HMul.hMul (OfScientific.ofScientific 109 Bool.true 2)
+          (OfScientific.ofScientific 452858 Bool.true 6))
+        (HAdd.hAdd (OfScientific.ofScientific 28354797 Bool.true 8)
+          (OfScientific.ofScientific 21041384 Bool.true 8)))
+      (And
+        (LT.lt
+          (HMul.hMul (OfScientific.ofScientific 110 Bool.true 2)
+            (OfScientific.ofScientific 452858 Bool.true 6))
+          (HAdd.hAdd (OfScientific.ofScientific 29105403 Bool.true 8)
+            (OfScientific.ofScientific 20861077 Bool.true 8)))
+        (LT.lt
+          (HMul.hMul (OfScientific.ofScientific 111 Bool.true 2)
+            (OfScientific.ofScientific 32820 Bool.true 6))
+          (HAdd.hAdd (OfScientific.ofScientific 2155568 Bool.true 8)
+            (OfScientific.ofScientific 1503926 Bool.true 8))))) :=
+  _
+
+theorem Cyclic.lengthsValid : Cyclic.Valid Cyclic.lengths := _
+
+theorem Cyclic.shearValid : Cyclic.Valid Cyclic.shear := _
+
+theorem Cyclic.lengthsBound :
+  forall {m p q : Nat} {P : Cyclic.Patch m p q},
+  Cyclic.Incidence P (OfNat.ofNat 0) (OfNat.ofNat 0) → (forall {Q : Fin m → Real},
+  Cyclic.Local Cyclic.lengths P (fun (i : Fin m) => HDiv.hDiv (Q i) (OfNat.ofNat 10)) → LE.le
+    (HAdd.hAdd (HMul.hMul (Nat.cast p) (OfScientific.ofScientific 29105403 Bool.true 8))
+      (HMul.hMul (Nat.cast q) (OfScientific.ofScientific 20861077 Bool.true 8)))
+    (Finset.sum Finset.univ (fun (i : Fin m) => Q i))) :=
+  _
+
+theorem Cyclic.shearBound :
+  forall {m p q : Nat} {P : Cyclic.Patch m p q},
+  Cyclic.Incidence P (OfNat.ofNat 0) (OfNat.ofNat 0) → (forall {B : Fin m → Real},
+  Cyclic.Local Cyclic.shear P B → LE.le
+    (HAdd.hAdd (HMul.hMul (Nat.cast p) (OfScientific.ofScientific 2155568 Bool.true 8))
+      (HMul.hMul (Nat.cast q) (OfScientific.ofScientific 1503926 Bool.true 8)))
+    (Finset.sum Finset.univ (fun (i : Fin m) => B i))) :=
+  _
+
+theorem Cyclic.springValid : Cyclic.Valid Cyclic.spring := _
+
+theorem Cyclic.universalValid : Cyclic.Valid Cyclic.universal := _
+
+theorem Cyclic.springAll :
+  forall {m : Nat} {V : Type 0} [inst._@.Results.3980041126._hygCtx._hyg.16 : DecidableEq V]
+    {corners : Fin m → Finset V} {E : Fin m → Real} {pay threshold : V → Real} {M : Finset V},
+  (forall (t : Fin m), LE.le (OfNat.ofNat 0) (E t)) → (forall (v : V),
+    LE.le (pay v) (threshold v)) →
+  Cyclic.Reduction Cyclic.spring (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 5))
+      (OfScientific.ofScientific 7233073 Bool.true 8)
+      (OfScientific.ofScientific 5380590 Bool.true 8) corners E pay threshold M →
+  LE.le (Finset.sum M (fun (i : V) => pay i))
+    (Finset.sum (Cyclic.used corners M) (fun (t : Fin m) => E t)) :=
+  _
+
+theorem Cyclic.universalAll :
+  forall {m : Nat} {V : Type 0} [inst._@.Results.3140027677._hygCtx._hyg.16 : DecidableEq V]
+    {corners : Fin m → Finset V} {E : Fin m → Real} {pay threshold : V → Real} {M : Finset V},
+  (forall (t : Fin m), LE.le (OfNat.ofNat 0) (E t)) → (forall (v : V),
+    LE.le (pay v) (threshold v)) →
+  Cyclic.Reduction Cyclic.universal (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 10))
+      (OfScientific.ofScientific 28354797 Bool.true 8)
+      (OfScientific.ofScientific 21041384 Bool.true 8) corners E pay threshold M →
+  LE.le (Finset.sum M (fun (i : V) => pay i))
+    (Finset.sum (Cyclic.used corners M) (fun (t : Fin m) => E t)) :=
+  _
+
+theorem Cyclic.Torus.spring_eq :
+  forall {x : Real},
+  LE.le (OfNat.ofNat 0) x → Eq (Cyclic.Torus.spring x)
+    (HPow.hPow (HSub.hSub (Real.sqrt x) (OfNat.ofNat 1)) (OfNat.ofNat 2)) :=
+  _
+
+theorem Cyclic.Torus.springUpper :
+  LT.lt
+    (Cyclic.Torus.orbit Cyclic.Torus.spring (OfScientific.ofScientific 5844 Bool.true 4)
+      (OfScientific.ofScientific 6851 Bool.true 4) (OfScientific.ofScientific 8763 Bool.true 4)
+      (OfScientific.ofScientific 4340 Bool.true 4))
+    (OfScientific.ofScientific 136493 Bool.true 6) :=
+  _
+
+theorem Cyclic.Torus.squareUpper :
+  And
+    (Cyclic.Torus.window (OfScientific.ofScientific 5702 Bool.true 4)
+      (OfScientific.ofScientific 6712 Bool.true 4) (OfScientific.ofScientific 8824 Bool.true 4)
+      (OfScientific.ofScientific 4150 Bool.true 4))
+    (LT.lt
+      (Cyclic.Torus.orbit Cyclic.Torus.square (OfScientific.ofScientific 5702 Bool.true 4)
+        (OfScientific.ofScientific 6712 Bool.true 4) (OfScientific.ofScientific 8824 Bool.true 4)
+        (OfScientific.ofScientific 4150 Bool.true 4))
+      (OfScientific.ofScientific 551896 Bool.true 6)) :=
+  _
+
+theorem Cyclic.Torus.shearUpper :
+  And
+    (Cyclic.Torus.window (OfScientific.ofScientific 5737 Bool.true 4)
+      (OfScientific.ofScientific 6617 Bool.true 4) (OfScientific.ofScientific 8857 Bool.true 4)
+      (OfScientific.ofScientific 4228 Bool.true 4))
+    (LT.lt
+      (Cyclic.Torus.shear (OfScientific.ofScientific 5737 Bool.true 4)
+        (OfScientific.ofScientific 6617 Bool.true 4) (OfScientific.ofScientific 8857 Bool.true 4)
+        (OfScientific.ofScientific 4228 Bool.true 4))
+      (OfScientific.ofScientific 40663 Bool.true 6)) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 21657 declarations with no errors

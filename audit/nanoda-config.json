@@ -1,0 +1,42 @@
+{
+  "use_stdin": true,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "print_success_message": true,
+  "pp_declars": [
+    "Cyclic.oddObstruction",
+    "Cyclic.signed_flip",
+    "Cyclic.secant",
+    "Cyclic.box",
+    "Cyclic.assemble",
+    "Cyclic.deletion",
+    "Cyclic.springConstants",
+    "Cyclic.universalConstants",
+    "Cyclic.lengthConstants",
+    "Cyclic.shearConstants",
+    "Cyclic.strictMargins",
+    "Cyclic.lengthsValid",
+    "Cyclic.shearValid",
+    "Cyclic.lengthsBound",
+    "Cyclic.shearBound",
+    "Cyclic.springValid",
+    "Cyclic.universalValid",
+    "Cyclic.springAll",
+    "Cyclic.universalAll",
+    "Cyclic.Torus.spring_eq",
+    "Cyclic.Torus.springUpper",
+    "Cyclic.Torus.squareUpper",
+    "Cyclic.Torus.shearUpper"
+  ],
+  "pp_to_stdout": true,
+  "pp_options": {
+    "proofs": false,
+    "width": 100
+  }
+}

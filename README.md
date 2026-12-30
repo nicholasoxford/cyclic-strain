@@ -17,6 +17,12 @@ For equal positive numbers of marked fives and sevens, divide the strain on all 
 
 The marked vertices have total angle 2π. Corollary 5 treats convex polyhedra with a curvature correction. The third coefficient for the Coulomb minimum on a sphere remains outside the scope of this result.
 
+## Additional verification
+
+The [original release](https://github.com/nicholasoxford/cyclic-strain/tree/v1.0.0) passed the [Linux Lean and interval replay](https://github.com/nicholasoxford/cyclic-strain/actions/runs/52795111539). The Mac and Linux runs checked 6,310,228 interval boxes, 23 Lean axiom reports and six negative controls.
+
+The main branch adds a [separate audit](audit/README.md). Lean checks all four lower endpoints with the per-pair normalization and the upper-example arithmetic. NanoDa and con-ron accepted the dependencies of the 23 original results. The archived paper, eight Lean modules, certificates and interval code remain unchanged. The audit documents the hypotheses still supplied by the paper and the separate numerical verifier.
+
 ## Reproduce the proofs
 
 The two components of the computer-assisted proof are Lean 4.35.0 with pinned Mathlib, and Python with Arb through python-flint. The reference run used Python 3.12.16. A solver and the original search are unnecessary. Begin in the unpacked directory.

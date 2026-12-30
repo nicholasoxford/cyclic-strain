@@ -1,0 +1,5 @@
+'EndpointAudit.spring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointAudit.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointAudit.intervalSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointAudit.intervalShear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointAudit.torusNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]

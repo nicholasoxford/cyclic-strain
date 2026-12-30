@@ -65,5 +65,6 @@ for name, line in zip(expected, lines):
         raise SystemExit("Unexpected axiom report: "+line)
 print("PASS:",len(lines),"reports within the Lean standard axiom set")
 PY
+  bash "$base/audit/check.sh"
 fi
 echo "Replay passed ($mode)."

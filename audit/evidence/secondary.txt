@@ -1,0 +1,38 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Building Cyclic
+Building Tables
+Building Assembly
+Building Deletion
+Building Interpolation
+Building Results
+Building Torus
+Building Audit
+'Cyclic.oddObstruction' does not depend on any axioms
+'Cyclic.signed_flip' depends on axioms: [propext, Quot.sound]
+'Cyclic.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.springConstants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.universalConstants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.lengthConstants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.shearConstants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.strictMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.lengthsValid' depends on axioms: [propext, Quot.sound]
+'Cyclic.shearValid' depends on axioms: [propext, Quot.sound]
+'Cyclic.lengthsBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.shearBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.springValid' depends on axioms: [propext, Quot.sound]
+'Cyclic.universalValid' depends on axioms: [propext, Quot.sound]
+'Cyclic.springAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.universalAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.Torus.spring_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.Torus.springUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.Torus.squareUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.Torus.shearUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exporting transitive proof dependencies
+ 100444087 proof.ndjson
+b18ffe2c158a5d203991249a0dfe4723e831c85e49ae8f1ab74e0d78e4a57b30  proof.ndjson
+Starting independent checker
+Checked 21657 declarations with no errors
+All 23 root names found in the independent checker output.
