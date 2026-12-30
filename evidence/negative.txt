@@ -1,0 +1,8 @@
+Rejected: Assertions must be enabled
+Rejected: assert maximum <= cap
+Rejected: Tables.lean differs
+Rejected: assert 100*r <= total
+Rejected: assert all(law[2+i]
+original price 40088
+Rejected: ArithmeticError:
+All negative controls passed.

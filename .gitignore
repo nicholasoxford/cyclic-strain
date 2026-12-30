@@ -1,0 +1,14 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+.lake/
+.lean-replay.*/
+lean/lake-manifest.json
+*.olean
+*.ilean
+.typeset.*/
+*.aux
+*.log
+*.out
+*.synctex.gz

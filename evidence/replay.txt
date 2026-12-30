@@ -1,0 +1,63 @@
+Lean literals match all JSON witnesses byte for byte.
+H torus: 16 vertices, 48 edges, 32 triangles, 8 pairs. Cost per pair < 136493/1000000
+Q torus: 16 vertices, 48 edges, 32 triangles, 8 pairs. Cost per pair < 68987/125000
+B torus: 16 vertices, 48 edges, 32 triangles, 8 pairs. Cost per pair < 40663/1000000
+Python 3.12.16 python-flint 0.9.0 FLINT 3.6.0
+Uniform upper bound for each diagonal derivative [0.73192499346027 +/- 6.67e-16] < 3/4
+Relaxed costs per pair (spring, Q, B) [0.113855421288645085 +/- 1.12e-19] [0.452857072437559829 +/- 5.13e-20] [0.0328195359408221467 +/- 1.45e-20]
+spring 729 ordered labelings and 165 prices checked
+5 cycles 243 max 107741379 cap 107741387
+7 cycles 2187 max 308375158 cap 308375159
+Five, seven, pair [0.0723307344227217931 +/- 2.82e-20] [0.0538059041495747183 +/- 3.08e-20] [0.126136638572296511 +/- 3.98e-19]
+spring verified 155 used classes, 1740163 boxes, maximum depth 13
+universal 729 ordered labelings and 165 prices checked
+5 cycles 243 max 104999593 cap 104999601
+7 cycles 2187 max 217287816 cap 217287816
+Five, seven, pair [0.283547970726760363 +/- 2.98e-19] [0.210413843847470434 +/- 4.74e-19] [0.493961814574230797 +/- 1.77e-19]
+universal verified 155 used classes, 2642075 boxes, maximum depth 11
+lengths 729 ordered labelings and 165 prices checked
+5 cycles 243 max 116966995 cap 116967009
+7 cycles 2187 max 278852252 cap 278852252
+Five, seven, pair [0.291054038949302055 +/- 7.10e-20] [0.208610772979402755 +/- 9.24e-21] [0.499664811928704810 +/- 6.18e-20]
+lengths verified 155 used classes, 998779 boxes, maximum depth 11
+shear 729 ordered labelings and 165 prices checked
+5 cycles 243 max 85278271 cap 85278280
+7 cycles 2187 max 195400055 cap 195400055
+Five, seven, pair [0.0215556862596574293 +/- 2.37e-20] [0.0150392639826260790 +/- 4.18e-20] [0.0365949502422835082 +/- 3.47e-20]
+shear verified 155 used classes, 929211 boxes, maximum depth 11
+PASS
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking Cyclic.lean
+Checking Tables.lean
+Checking Assembly.lean
+Checking Deletion.lean
+Checking Interpolation.lean
+Checking Results.lean
+Checking Torus.lean
+Checking Audit.lean
+'Cyclic.oddObstruction' does not depend on any axioms
+'Cyclic.signed_flip' depends on axioms: [propext, Quot.sound]
+'Cyclic.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.springConstants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.universalConstants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.lengthConstants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.shearConstants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.strictMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.lengthsValid' depends on axioms: [propext, Quot.sound]
+'Cyclic.shearValid' depends on axioms: [propext, Quot.sound]
+'Cyclic.lengthsBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.shearBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.springValid' depends on axioms: [propext, Quot.sound]
+'Cyclic.universalValid' depends on axioms: [propext, Quot.sound]
+'Cyclic.springAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.universalAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.Torus.spring_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.Torus.springUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.Torus.squareUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.Torus.shearUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 23 reports within the Lean standard axiom set
+Replay passed (all).

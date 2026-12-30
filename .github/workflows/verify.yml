@@ -1,0 +1,70 @@
+name: Verify certificates and Lean proofs
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  interval:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check file digests and install the interval library
+        run: |
+          sha256sum -c SHA256SUMS
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python3" -m pip install --only-binary=:all: -r checks/requirements.txt
+      - name: Replay interval certificates and test rejection of mutations
+        shell: bash
+        run: |
+          source "$RUNNER_TEMP/venv/bin/activate"
+          bash verify.sh interval | tee verification.log
+          python3 tests/negative.py | tee -a verification.log
+          git diff --exit-code
+      - name: Retain the transcript for inspection
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: interval-verification
+          path: verification.log
+          retention-days: 30
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install pinned elan
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar xzf elan.tar.gz
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve pinned Mathlib and fetch the imported modules
+        working-directory: lean
+        shell: bash
+        run: |
+          MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+          mapfile -t modules < <(awk '/^import Mathlib\./ {print $2}' *.lean | sort -u)
+          test "${#modules[@]}" -gt 0
+          lake exe cache get "${modules[@]}"
+      - name: Rebuild Lean sources and audit axioms
+        shell: bash
+        run: |
+          bash verify.sh lean | tee verification.log
+          git diff --exit-code
+      - name: Retain the transcript for inspection
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lean-verification
+          path: verification.log
+          retention-days: 30

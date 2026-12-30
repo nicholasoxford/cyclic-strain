@@ -1,0 +1,435 @@
+% Preprint v1.0.0. Run pdfLaTeX three times in this directory.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=1.08in,right=1.08in,top=1.02in,bottom=1.05in,headheight=16pt,headsep=18pt,footskip=33pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{graphicx,fancyhdr,xcolor,booktabs,tabularx}
+\usepackage[small,bf]{caption}
+\definecolor{ink}{HTML}{172E40}
+\definecolor{accent}{HTML}{00685F}
+\definecolor{muted}{HTML}{445E6E}
+\usepackage[unicode,colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+ pdftitle={Cyclic compatibility and the strain cost of five- and sevenfold defects},
+ pdfauthor={Nicholas Oxford},
+ pdfsubject={Finite lower bounds on triangular meshes with computer-assisted proofs}]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{muted}\textsc{Cyclic compatibility and strain}}
+\rhead{\small\color{muted}Nicholas Oxford}
+\lfoot{\small\color{muted}Preprint v1.0.0 \enspace$\cdot$\enspace \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\enspace$\cdot$\enspace Verification package \doi{10.5281/zenodo.25800343}}
+\rfoot{\color{ink}\small\thepage}
+\renewcommand{\headrulewidth}{.32pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\mathcal U}
+\newcommand{\al}{\alpha}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\newcommand{\wen}{https://github.com/LUOLINGc325/EDGE-Public/blob/31ec557648be74e08b66dc5161cf6b9b536c6875/papers/spherical-energy-and-magnetic-vortices}
+\newcommand{\run}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\mysection}[1]{\section[#1]{\color{ink}#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\fig}[3]{\begin{center}\includegraphics[width=.95\linewidth]{#1.pdf}
+\captionof{figure}{#2}\label{#3}\end{center}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\renewcommand{\arraystretch}{1.12}
+\captionsetup{hypcap=false,font=small,labelfont={bf,color=accent},textfont=normalfont,labelsep=period,skip=4pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+{\centering
+{\fontsize{22}{25}\selectfont\bfseries\color{ink}Cyclic compatibility and the strain cost\\
+of five- and sevenfold defects\par}
+\vspace{7pt}
+{\large\href{https://orcid.org/0009-0002-1234-468X}{Nicholas Oxford}\par}
+\vspace{2pt}
+{\small\color{muted}30 December 2026\par}}
+\vspace{4pt}
+\begin{quote}\small
+\textbf{Abstract.}
+How much must the sides of a triangular mesh stretch to accommodate vertices of degrees five and seven?
+For unit rest length we prove a lower bound on the sum of squared extensions, with explicit charges for each marked vertex. The bound allows overlapping stars and arbitrarily distorted triangles. For equal numbers of fives and sevens the optimal face-counted cost per pair lies between $0.12613663$ and $0.136493$. The lower bound exceeds by more than 10\% a ceiling for a relaxation with separate angle sums and edge matching. A periodic flat torus gives the upper bound. The proof transfers strain across shared edges and reads four consecutive neighbours at each marked corner. A deletion argument removes the shape restriction from two estimates. Lean checks the discrete certificates, the summation argument, deletion and a box interpolation lemma. Interval arithmetic checks the smooth local inequalities.
+\end{quote}
+
+\mysection{The finite bound}\label{sec:result}
+Consider a finite triangulated closed surface with a positive length $\ell_e$ on each edge. Each face is a nondegenerate Euclidean triangle with these lengths. No embedding, orientation or Delaunay hypothesis is needed. Let $\theta_{T,v}$ be its angle at $v$ and put
+\[
+  \kappa_v=2\pi-\sum_{T\ni v}\theta_{T,v},\qquad
+  H_T=\sum_{e\subset T}(\ell_e-1)^2,\qquad Q_T=\sum_{e\subset T}(\ell_e^2-1)^2 .
+\]
+Mark arbitrary sets $M_5,M_7$ of degree-five and degree-seven vertices, respectively. Write $M=M_5\cup M_7$, $n_d=|M_d|$ and $\U(M)=\{T:T\cap M\ne\varnothing\}$. Call the faces of $\U(M)$ used. We count each once. A side shared by two used faces contributes twice.
+
+\begin{theorem}\label{thm:main}
+Suppose $\kappa_v=0$ at the marked vertices. Then
+\begin{align}
+ \sum_{T\in\U(M)}H_T &\ge 0.07233073\, n_5 + 0.05380590\, n_7, \label{eq:spring}\\
+ \sum_{T\in\U(M)}Q_T &\ge 0.28354797\, n_5 + 0.21041384\, n_7. \label{eq:pure}
+\end{align}
+All displayed decimal lower coefficients are rounded down. Other vertices may have any degrees and angle defects.
+\end{theorem}
+
+One five and one seven therefore require at least $0.12613663$ in face-counted spring strain, regardless of how many other marked stars they meet. This is a contribution to a simultaneous bound. It requires no choice of pairs.
+
+For a convex polyhedron the same argument gives a bounded curvature correction, independent of the number of faces (Corollary~\ref{cor:convex}). The energies here are geometric strains. A bound for the third Thomson coefficient would additionally require a quantitative comparison with particle energy and information on the defects it must support.
+
+
+\newpage
+\mysection{A relaxation that misses cyclic order}\label{sec:example}
+Give each vertex a label $+$, $-$ or $0$ according as it is a marked five, a marked seven or unmarked. Consider a finite collection of labelled Euclidean triangles subject to two conditions.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item Pair their sides, matching lengths and endpoint labels by a bijection of the two ends.
+\item Partition their corners into groups of like label. A $+$ group has five angles and a $-$ group has seven, in each case summing to $2\pi$. Groups of label $0$ are arbitrary.
+\end{enumerate}
+The two operations are independent. In particular the paired ends carry labels but need not belong to the same corner group. Every mesh of Theorem~\ref{thm:main} has such data, using the given gluing. We call this the \emph{relaxation}.
+
+\begin{proposition}\label{prop:gap}
+For an inequality with charges $c_5,c_7$ valid on the relaxation, one must have $c_5+c_7<0.113856$ for $H$ and $c_5+c_7<0.452858$ for $Q$. Thus the respective bounds in Theorem~\ref{thm:main} exceed these ceilings by more than $10\%$ and $9\%$.
+\end{proposition}
+\fig{obstruction}{Angles in units of $\pi/450$, ordered from the top corner to the left and right. At a minus vertex each incident triangle would have exactly one plus neighbour. In III an open circle represents any other label.}{fig:obstruction}
+\begin{proof}
+Use two copies of I and three of II in Figure~\ref{fig:obstruction}, then duplicate the whole list in reverse orientation and pair each side to its reflected copy. Each half gives the corner sums
+\[
+     2(192)+3(172)=900,\qquad 4(129)+3(128)=900.
+\]
+Make one group of each sign per half. The six remaining corners give $6(150)=900$. The two minus corners of each type I triangle can also be placed in distinct minus groups by exchanging equal corners between halves.
+
+To choose scale, set $u_i=\sin\theta_i$ for $H$ and $u_i=\sin^2\theta_i$ for $Q$. In the respective length or squared-length variable, take $x_i=u_i \sum_j u_j/\sum_j u_j^2$. This minimizes the energy at fixed angles. Direct interval evaluation gives $0.11385542128\ldots$ and $0.45285707243\ldots$ per pair of groups. All faces are used.
+
+In a genuine link at a minus vertex, the neighbours would have to alternate between plus and non-plus around a cycle of length seven. This is impossible.
+\end{proof}
+The example limits precisely the two conditions above. It allows a transfer across a paired edge to depend on both incident triangles, since any antisymmetric transfer still cancels. Stronger local tests that enforce further consistency can exclude the example.
+
+\newpage
+\mysection{Two cancellations and a cycle estimate}\label{sec:method}
+For the proof we use four certificates. The first two give Theorem~\ref{thm:main}. The other two sharpen or modify the strain on a fixed interval of lengths. For a face write $s_i=\ell_i^2$ opposite corner $i$, $S=\sum s_i$ and $D=4\,\mathrm{area}(T)$. Define
+\begin{equation}\label{eq:B}
+ q_T^2=\frac{S}{6}-\frac{D}{2\sqrt3},\qquad B_T=0.090814\,Q_T-0.108\,q_T^2 .
+\end{equation}
+In each row $E$ denotes the mesh functional in the first column, $x$ is the variable for the side polynomial and $A=\al E$ is the normalized face energy used in the proof. The two counts $p,m$ refer to the plus and minus corners of the current face.
+\begin{center}\small
+\begin{tabular}{@{}llccrr@{}}
+\toprule
+$E$ & Local domain for a used face & $x$ & $\al$ & $b_5$ & $b_7$\\
+\midrule
+$H$ & $H_T\le .073p+.054m$ & $\ell$ & $2/5$ & .07233073 & .05380590\\
+$Q$ & $Q_T\le .284p+.211m$ & $s$ & $1/10$ & .28354797 & .21041384\\
+$Q_{\rm I}$ & $.83\le\ell_i\le1.24$ & $s$ & $1/10$ & .29105403 & .20861077\\
+$B$ & $.83\le\ell_i\le1.24$ & $s$ & $1$ & .02155568 & .01503926\\
+\bottomrule
+\end{tabular}
+\end{center}
+The subscript I denotes the same $Q$ on the indicated interval. In each row let $w(+)=W_+/10^8$, $w(-)=-W_-/10^8$, $w(0)=0$, with the integers specified on page~\pageref{tab:cost}. On unused faces set $A=0$.
+
+\fig{links}{A signed polynomial cancels in A. At the central vertex of B, the two faces next to the shaded sector determine the first and fourth labels in its word. The numerals give the reading order.}{fig:links}
+Write $a_i$ for our label at $i$ and $\beta_i$ for the opposite label across the side $jk$. We use the sorted pair of endpoint labels and the sorted pair of opposite labels to index three integers $t_i,u_i,z_i$. They are zero for equal opposite labels. With $-<0<+$, put
+\[
+ \epsilon_i=\operatorname{sgn}(\beta_i-a_i),\qquad
+ L_i=\frac{\epsilon_i}{10^8}\big[t_i(x_i-1)+u_i(x_i-1)^2\big].
+\]
+The paired face changes the sign and keeps the same length (Figure~\ref{fig:links}A). Both $t_i$ and $u_i$ vanish when both endpoints are unmarked. Thus $L_i$ also vanishes on every unused face.
+
+At corner $i$ read the four consecutive neighbour labels
+\begin{equation}\label{eq:word}
+                     \omega_i=(\beta_k,a_j,a_k,\beta_j)
+\end{equation}
+up to reversal. The side $ij$ gives the predecessor of $j$ in the link, and $ik$ gives the successor of $k$. This is where the cyclic order enters.
+
+
+\newpage
+\mysection{From one face to every marked set}\label{sec:sum}
+\begin{lemma}[Certificate inequalities]\label{lem:cert}
+In each row of Section~\ref{sec:method} there are nonnegative integer prices $r_T$ depending on the three pairs $(a_i,\beta_i)$ and signed integers $P(a,\omega)$ for marked corners. They satisfy
+\begin{align}
+  A_T-\sum_i w(a_i)(\theta_i-\pi/3)-\sum_i L_i + r_T/10^8 &\ge 0,\label{eq:face}\\
+  100r_T &\le \sum_{i:a_i\ne0}P(a_i,\omega_i)+\sum_i\epsilon_i z_i .\label{eq:price}
+\end{align}
+The first inequality holds on the row's local domain, and holds identically with $r_T=0$ for unused faces. The second holds for all label assignments. Around every link of a marked vertex of degree $d$, the sum of $P$ is at most $C_d$ from the following table.
+\end{lemma}
+\begin{center}\small
+\phantomsection\label{tab:cost}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Row & $W_+$ & $W_-$ & $C_5$ & $C_7$ & Max.\ five sum & Max.\ seven sum\\
+\midrule
+$H$ & 3791685 & 5000000 & 107741387 & 308375159 & 107741379 & 308375158\\
+$Q$ & 3710356 & 4084250 & 104999601 & 217287816 & 104999593 & 217287816\\
+$Q_{\rm I}$ & 3896314 & 4654929 & 116967009 & 278852252 & 116966995 & 278852252\\
+$B$ & 2872764 & 3302077 & 85278280 & 195400055 & 85278271 & 195400055\\
+\bottomrule
+\end{tabular}
+\end{center}
+The proof of the lemma occupies Sections~\ref{sec:curvature} and~\ref{sec:boxes}. We first give its consequences.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Assume initially that every used face satisfies the row's local condition. Sum \eqref{eq:price} over \emph{all} faces. The $z_i$ terms cancel with opposite signs, including on edges of unused faces. At each marked vertex the words in \eqref{eq:word} are exactly the consecutive four-letter windows of its link, counted with multiplicity. Hence
+\[
+                 100\sum_T r_T\le C_5 n_5+C_7 n_7 .
+\]
+The $L_i$ cancel separately in \eqref{eq:face}. The sum of angle deviations at $v$ is $(6-d_v)\pi/3-\kappa_v$. Writing $\sigma_5=1$, $\sigma_7=-1$, $W_5=W_+$ and $W_7=W_-$, we obtain
+\begin{equation}\label{eq:sum}
+ \sum_{T\in\U(M)} E_T \ge
+ \sum_{d=5,7}\sum_{v\in M_d}
+ \left(\frac{\pi W_d}{3\al\,10^8}-\frac{C_d}{\al\,10^{10}}
+       -\frac{\sigma_d W_d}{\al\,10^8}\kappa_v\right).
+\end{equation}
+The first two terms give at least $b_d$ in each row.
+
+For $H$ or $Q$, if a used face reaches or exceeds the local threshold, reserve its energy and erase every mark on that face. The threshold is the sum of a per-five and a per-seven allowance over its marked corners. Each allowance exceeds $b_d$. The reserved face is now unused and stays unused. Repeat with the new labels. Each step erases at least one mark, and all discarded, unreserved energy is nonnegative. Apply \eqref{eq:sum} to the final marking. The reserved faces and the final used faces are disjoint, which proves both inequalities at flat marked vertices.
+\end{proof}
+
+
+\newpage
+\mysection{Derivatives for the continuous check}\label{sec:curvature}
+Write $G$ for the left side of \eqref{eq:face}. The proof needs only an upper bound on each diagonal second derivative of $G$ on a box. No positive definiteness is assumed. Write
+\[
+ t_i^*=S-2s_i,\qquad
+ D^2=S^2-2\sum_i s_i^2=(S-2)^2+2(1-Q_T),\qquad
+ \theta_i=\operatorname{atan2}(D,t_i^*) .
+\]
+Every right-hand side is smooth on a neighbourhood of the boxes tested below. In the $Q$ ball, positivity of $s_i$ and $D^2$ gives strict triangle inequalities by Heron's formula. Using both arguments keeps $\theta_i$ in $(0,\pi)$ even for obtuse faces. Put
+\[
+ A_i^*=w_i-(w_j+w_k)/2,\quad d_i=\frac{w_j-w_k}{2s_i},\quad
+ \delta_i=s_k-s_j,\quad V_i=A_i^*+d_i\delta_i,\quad w_i=w(a_i).
+\]
+Here $i,j,k$ are cyclic. Differentiating $D$ gives $\partial_i D=t_i^*/D$ in squared lengths. Since $D^2+(t_j^*)^2=4s_i s_k$, the angle derivatives are
+\[
+ \partial_i\theta_i=1/D,\qquad
+ \partial_i\theta_j=\big(-1/2+\delta_i/(2s_i)\big)/D,\qquad
+ \partial_i\theta_k=\big(-1/2-\delta_i/(2s_i)\big)/D .
+\]
+Thus $\partial_i\sum_j w_j\theta_j=V_i/D$.
+
+\run{Squared lengths.}
+In the $Q,Q_{\rm I},B$ rows, write $A_T=aQ_T-bS/6+cD$, where $(a,b)$ is $(.1,0)$ or $(.090814,.108)$ and $c=b/(2\sqrt3)$. With $C_i^*=V_i-ct_i^*$, differentiation gives
+\begin{equation}\label{eq:dd}
+ G_{s_i s_i}=2a-\frac{2\epsilon_i u_i}{10^8}+
+   \frac{d_i\delta_i/s_i-c}{D}+\frac{C_i^*t_i^*}{D^3}.
+\end{equation}
+Throughout these three rows the weight span is at most $\mu=.086$ and $|u_i|/10^8\le .08$. Given lower bounds $s_i\ge L>0$, $D\ge d>0$ and upper bounds $|\delta_i|\le\Delta$, $|t_i^*|\le T$, use
+\begin{equation}\label{eq:ks}
+ G_{s_i s_i}\le .36+\frac{\mu\Delta}{2L^2d}
+       +\frac{\big[\mu(1+\Delta/(2L))+cT\big]T}{d^3}.
+\end{equation}
+On the interval cube, $L=.6889$, $\Delta=.8487$, $T=2.4$, $d=1.19$ suffice. Indeed $D^2$ is separately concave, so its minimum occurs at a corner. Taking $c\le.032$ gives a bound below $.732$ and we use $K=3/4$.
+On $Q_T\le r<1$, use $L=1-\sqrt r$, $d=\sqrt{2(1-r)}$, $\Delta=\sqrt{2r}$ and $T=1+\sqrt{3r}$ by Cauchy--Schwarz and the identity for $D^2$.
+
+\run{Lengths.}
+For $H$ we instead differentiate in $\ell_i$. Using $s_i=\ell_i^2$ gives
+\begin{equation}\label{eq:dh}
+ G_{\ell_i\ell_i}=.8-\frac{2\epsilon_i u_i}{10^8}
+   +\frac{-2A_i^*+2d_i\delta_i}{D}+\frac{4s_i V_i t_i^*}{D^3}.
+\end{equation}
+Here the weight span is at most $\mu=.09$ and $|u_i|/10^8\le .16$. We give the resulting bound on the next page.
+
+
+\newpage
+\mysection{Finite verification of Lemma~\ref{lem:cert}}\label{sec:boxes}
+On $H_T\le r\le 1/4$, write $l=1-\sqrt r$, $h_0=1+\sqrt r$, $L=l^2$, $U=h_0^2$. We may take
+\[
+ d^2=(3-\sqrt{3r})(1-\sqrt{3r})\,l\,(1-\sqrt{r/2}),\qquad
+ \Delta=\sqrt{2r}\,(2+\sqrt{2r}).
+\]
+Indeed, order the sides $a\le b\le c'$. The first two factors bound the perimeter and $a+b-c'$ from below. The other factors bound $a+c'-b\ge a$ and $b+c'-a\ge b$ since $b\ge 1-\sqrt{r/2}$. Heron's formula gives $D\ge d>0$. Factoring $s_k-s_j$ gives $|\delta_i|\le\Delta$. Equation~\eqref{eq:dh} now yields
+\[
+ K=1.12+\frac{\mu(2+\Delta/L)}{d}
+     +\frac{4\mu(U+\Delta/2)(2U-L)}{d^3}
+       \ \ge\ G_{\ell_i\ell_i}.
+\]
+
+\run{Box rule.}
+If $f''\le K$ on $[a,b]$, $K\ge0$, then $f(x)-K(x-a)(x-b)/2$ is concave. A lower bound $m$ at both endpoints therefore implies $f(x)\ge m-K(b-a)^2/8$. Apply this in each of three coordinates. A cube of side $h$ passes if all eight corner values of $G$ exceed $3Kh^2/8$.
+
+For $H,Q$ start with $[-1,1]^3$ in $y_i=x_i-1$. Compute the minimum and maximum of $\sum y_i^2$ on a box exactly by taking nearest and farthest endpoints or zero. Discard a box if its minimum exceeds the face threshold. Round its maximum \emph{up} to a hundredth $r$. If $r$ exceeds $.25$ for $H$ or $.90$ for $Q$, bisect all three coordinates before any angle evaluation. Otherwise use the corresponding $K$ on the entire box, including points outside the threshold. For $Q_{\rm I},B$ start with $[.6889,1.5376]^3$ and the fixed $K$. Every box that fails the test is subdivided. An unresolved box at the depth limit aborts the proof.
+
+\run{Discrete rule.}
+A face has three ordered pairs of ternary labels. Sorting the pairs gives $\binom{11}{3}=165$ classes, of which ten are unused. Permuting pairs permutes variables and at most reverses a corner word. There are $(3^4+3^2)/2=45$ words up to reversal per central sign and $6\cdot3=18$ edge types with distinct opposite labels. Integer checks cover all $729$ ordered faces in \eqref{eq:price} and all $243+2187$ links in each row.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& $H$ & $Q$ & $Q_{\rm I}$ & $B$\\
+\midrule
+Visited boxes & 1,740,163 & 2,642,075 & 998,779 & 929,211\\
+Maximum depth & 13 & 11 & 11 & 11\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, in the spring row the largest individual minus-corner payment is $97{,}772{,}135$, at $(0,0,-,+)$ up to reversal. Seven independent maxima would give $684{,}404{,}945$. The cyclic word $(-,-,-,0,0,0,0)$ attains the true maximum $308{,}375{,}158$, with payments
+\[
+  56805347,\ 50046240,\ 33123840,\ 28424304,\ 33123840,\ 50046240,\ 56805347.
+\]
+The 128-bit Arb replay accepts only strict interval comparisons for box acceptance. The finite tables and these box checks prove Lemma~\ref{lem:cert}. The supplementary code supplies all integers and the traversal, so no reconstructed optimizer output is required.
+
+
+\newpage
+\mysection{How close is the lower bound?}\label{sec:torus}
+For a row in Section~\ref{sec:method}, let $c_E$ be the infimum of $\sum_{\U(M)}E_T/n$ over the meshes of Theorem~\ref{thm:main} with $n_5=n_7=n>0$. The last two rows also require all used lengths in $[.83,1.24]$. No thresholds are imposed on $H$ or $Q$.
+
+\begin{proposition}\label{prop:torus}
+The following are certified bounds for these four infima. The parameters in a row give a periodic mesh that proves its upper bound.
+\end{proposition}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & Lower bound & Strict upper bound & $a$ & $b$ & $c$ & $d$\\
+\midrule
+$c_H$ & .12613663 & .136493 & .5844 & .6851 & .8763 & .4340\\
+$c_Q$ & .49396181 & .551896 & .5702 & .6712 & .8824 & .4150\\
+$c_{Q_{\rm I}}$ & .49966480 & .551896 & .5702 & .6712 & .8824 & .4150\\
+$c_B$ & .03659494 & .040663 & .5737 & .6617 & .8857 & .4228\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+The lower bounds follow by adding the two charges in each row. For the upper bounds start with the square grid indexed by $(i,j)\in\mathbb Z^2$. Give its horizontal and vertical steps the vectors $u_i,v_j$ respectively, periodic modulo two, with
+\[
+  u_0=(a,b),\quad u_1=(c,d),\qquad v_0=(a,-b),\quad v_1=(c,-d).
+\]
+Each cell is a parallelogram. Use the diagonal $u_i-v_j$ except when $i,j$ are both even, where we use $u_0+v_0$. Take the quotient by four steps in each grid direction. The incident grid rays at any vertex lie in the four distinct open quadrants in cyclic order, and the diagonal rays subdivide their sectors. All vertices consequently have full angle. The quotient has distinct neighbours at every vertex.
+
+\fig{torus}{Left, four cells before the diagonal change. Right, reversing one diagonal adds an edge at its new ends and removes one at each old end. Copies repeat every two grid steps.}{fig:torus}
+Before the changes every degree is six. The changed cells have disjoint vertex sets covering all vertices. Each contributes two fives and two sevens. Mark them all. Per four cells, the squared lengths $s$ of the twelve edges, counted once, are
+\[
+\begin{array}{c|ccccc}
+s & a^2+b^2 & c^2+d^2 & 4a^2 & 4d^2 & (a-c)^2+(b+d)^2\\
+\text{multiplicity}&4&4&1&1&2 .
+\end{array}
+\]
+There are two marked pairs per four cells, exactly offsetting the double counting of edges by faces. Thus $H$ and $Q$ per pair are obtained by summing $(\sqrt s-1)^2$ and $(s-1)^2$ over this list. For $B$ the shear term per pair is $\sum s/6-2(a+c)(b+d)/\sqrt3$ by the area of the four cells. Substitution gives the bounds in the table. Lean checks the arithmetic. An independent enumeration of the 32 faces checks the incidences and the same bounds using rational arithmetic.
+\end{proof}
+
+
+\newpage
+\mysection{Curvature, weights and a tensor energy}\label{sec:extensions}
+\begin{corollary}\label{cor:convex}
+On the triangulated boundary of a convex polyhedron, for any common choice of length unit,
+\begin{align*}
+ 2\sum_e(\ell_e-1)^2
+ &\ge .07233073\,n_5+.05380590\,n_7-4\pi(.094792125),\\
+ 2\sum_e(\ell_e^2-1)^2
+ &\ge .28354797\,n_5+.21041384\,n_7-4\pi(.3710356).
+\end{align*}
+In particular this holds with rescaled chord lengths for the triangulated convex hull of a finite noncoplanar point set on the sphere.
+\end{corollary}
+\begin{proof}
+In \eqref{eq:sum} a positive angle defect costs a five $W_+/(\al\,10^8)$ per radian, and improves the seven's bound. Convexity gives $\kappa_v\ge0$. In the deletion step the erased vertices already received at least their flat charges. Thus the total loss is at most the fivefold cost per radian times $\sum_v\kappa_v$. This sum equals $2\pi|V|-\pi|F|=4\pi$ by Euler's formula. Summing over all faces counts each edge twice.
+\end{proof}
+For example, on a sequence of such hulls with $N$ vertices and $\liminf n_5/\sqrt N\ge a_5$, $\liminf n_7/\sqrt N\ge a_7$, the lower limit of the once-counted spring strain divided by $\sqrt N$ is at least $(.07233073a_5+.05380590a_7)/2$. This statement requires the two indicated degree counts. A count of all non-six vertices alone does not supply them.
+
+\run{The interval rows.}
+With $\kappa_v=0$ on $M$ and all used lengths in $[.83,1.24]$, \eqref{eq:sum} gives
+\[
+ \sum_{\U(M)}Q_T\ge .29105403\,n_5+.20861077\,n_7,\qquad
+ \sum_{\U(M)}B_T\ge .02155568\,n_5+.01503926\,n_7 .
+\]
+For $B$, the triangles of Proposition~\ref{prop:gap} at the $Q$ scale lie in the interval and cost less than $.032820$ per pair. The two $Q$ estimates can be combined by taking the larger \emph{total}. Taking their larger coefficients separately requires another proof.
+
+To interpret \eqref{eq:B}, map an oriented unit equilateral triangle affinely to $T$ with the same orientation. Write the linear part as $z\mapsto f z+g\bar z$. Summing squared images of the three edge directions gives $S=3(|f|^2+|g|^2)$, while $D=\sqrt3(|f|^2-|g|^2)$. Hence $q_T^2=|g|^2$. Rationalizing gives
+\[
+      q_T^2=\frac{\sum_i(s_i-S/3)^2}{S+\sqrt3D}\le Q_T/4
+\]
+on the interval cube, so $B_T\ge0$. The particular coefficients of $B$ give a test case for a shear subtraction in a local comparison. We make no identification of $B$ with Coulomb energy.
+
+\run{Face weights.}
+For any applicable row at flat marked vertices and weights $h_T\ge0$,
+\[
+ \sum_{T\in\U(M)} h_T E_T\ \ge\
+    \sum_{d=5,7} b_d\sum_{v\in M_d}\min_{T\ni v}h_T .
+\]
+At level $t>0$ retain vertices whose incident faces all have weight at least $t$. Every used face then has that weight or more. Integrate the row inequality over $t$, using nonnegativity. This permits unequal local budgets without billing a shared face twice.
+
+
+\newpage
+\mysection{Context and reproducibility}\label{sec:discussion}
+\run{Earlier work.}
+Grain-boundary scars in spherical crystals are documented experimentally by Bausch and collaborators~\cite{bausch}. Angle defects are classical in discrete geometry. For their relation to Regge metrics see Gawlik~\cite{gawlik}. Angle-based flattening~\cite{abf} distinguishes local angle sums from reconstruction constraints on a given mesh. Our relaxation in Section~\ref{sec:example} drops the consistency between the edge pairing and the vertex groups themselves. It is deliberately weaker than a mesh with fixed incidence. The transfers in Section~\ref{sec:method} use the conservation principle familiar from graph discharging~\cite{discharge}.
+
+A close geometric precedent is O'Keeffe~\cite[\S4.4, Prop.~10.1 and Part G]{ok}. His edge strain is the once-counted version of $H$. He relates non-six vertices, strain and changes of crystal orientation in a scaling limit. The question here is finite and quantitative. We ask for simultaneous coefficients for specified degree classes and how much is lost when link consistency is discarded. His intrinsic lengths on a curved surface and the chord lengths in Corollary~\ref{cor:convex} need to be distinguished.
+
+For spherical energies Goel~\cite[\S7]{goel} asks about failures of hexagonal order. Oxford~\cite{oxford} addresses the Coulomb tolerance question and linear remainder bounds. Lee~\cite{lee} studies a limit for the logarithmic energy. Wen~\cite[vols.~S00, D1--D3]{wen} develops a conditional grain-boundary description, with explicit inputs from triangular-lattice optimality~\cite{openai} and the short-range theory~\cite{ok}. Zhou~\cite[Thms.~1.1, 1.4]{zhou} treats the order of the curvature correction and defect counts over a range of exponents. Both Wen, under his stated hypotheses, and Zhou report an $N^{3/2}$ correction in the critical case $s=2$, incompatible with the bounded remainder in Brauchart, Hardin and Saff~\cite[Conj.~5]{bhs} for $d=2$. These claims concern separate asymptotic problems. We use none of them to prove our estimates.
+
+\run{How the tables were obtained.}
+For fixed sample shapes \eqref{eq:face} is linear in the weights, polynomial coefficients and prices. Combine those inequalities with \eqref{eq:price} and the cyclic caps, maximizing the sum of the two flat charges. Search for low values of $G$ away from the samples and add violating shapes. After rounding, solve for word and edge payments and increase caps to allow integer rounding. This procedure suggests witnesses. Only the final integers enter the proof. Neither the search nor the bounds are claimed optimal.
+
+\run{Proof boundary.}
+The \href{https://github.com/nicholasoxford/cyclic-strain/releases/tag/v1.0.0}{verification package} contains four JSON tables, a deterministic translation to Lean, an interval verifier and replay instructions. Lean~\cite{lean,mathlib} checks the finite cases by kernel reduction, proves cancellation and the conditional summation, checks the decimal roundings and torus arithmetic, and formalizes deletion and the box rule. The identification of a geometric mesh with the incidence identities, the derivative formulas, the examples and the polyhedral interpretation are mathematical arguments in the text. Arb~\cite{arb} evaluates the boxes separately. The result is a computer-assisted proof with a partial formalization.
+
+\run{Authorship and assistance.}
+Nicholas Oxford directed the research. OpenAI's ChatGPT and Codex contributed substantially to the mathematics, computations, Lean proofs, writing and checks. In exploratory discussions Anthropic's Claude Opus suggested transferring terms between opposite corners. Its suggestions were tested separately. Independent mathematical review is invited.
+
+
+\newpage
+\begingroup
+\renewcommand{\refname}{\color{ink}References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{6pt plus 1pt}
+\small
+\bibitem{bausch}
+A.~R. Bausch et al., \emph{Grain boundary scars and spherical crystallography},
+Science \textbf{299} (2003), 1716--1718. \arx{cond-mat/0303289}.
+\bibitem{bhs}
+J.~S. Brauchart, D.~P. Hardin and E.~B. Saff, \emph{The next-order term for optimal Riesz and logarithmic energy asymptotics on the sphere},
+Contemp. Math. \textbf{578} (2012), 31--61. \arx{1202.4037}.
+\bibitem{discharge}
+D.~W. Cranston and D.~B. West, \emph{An introduction to the discharging method via graph coloring},
+Discrete Math. \textbf{340} (2017), 766--793. \arx{1306.4434}.
+\bibitem{lean}
+L. de Moura and S. Ullrich, \emph{The Lean 4 theorem prover and programming language},
+Automated Deduction, CADE-28 (2021), 625--635. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{Springer}.
+\bibitem{gawlik}
+E.~S. Gawlik, \emph{High-order approximation of Gaussian curvature with Regge finite elements}.
+\arx{1905.07004}. \doi{10.1137/19M1255549}.
+\bibitem{goel}
+D. Goel, \emph{Gruber's hexagonal conjecture holds on spheres and fails on disks},
+preprint, version 4, 2026. \doi{10.5281/zenodo.25709239}.
+\bibitem{arb}
+F. Johansson, \emph{Arb: Efficient arbitrary-precision midpoint-radius interval arithmetic},
+IEEE Trans. Comput. \textbf{66} (2017), 1281--1292. \arx{1611.02831}.
+\bibitem{lee}
+C.-E. Lee, \emph{The next-order term of the logarithmic energy on the sphere is of the order $\sqrt N$},
+preprint, 2026.
+\href{https://github.com/BennyNTHU/The-next-order-term-of-the-logarithmic-energy-on-the-sphere-is-of-the-order-square-root-of-N/blob/6e07319882b48372054ad001989e6d8d7d86f230/paper.pdf}{Manuscript at revision \texttt{6e07319}}.
+\bibitem{mathlib}
+The mathlib community, \emph{The Lean mathematical library},
+CPP 2020, 367--381. \arx{1910.09336}.
+\bibitem{ok}
+D. O'Keeffe, \emph{The energetic cost of curvature in crystals},
+preprint, 2026. \doi{10.5281/zenodo.25546552}.
+\bibitem{openai}
+OpenAI, \emph{An atomic certificate for triangular-lattice universal optimality},
+preprint, 26 September 2026.
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026/paper.pdf}{Manuscript at revision \texttt{0364b3e}}.
+\bibitem{oxford}
+N. Oxford, \emph{Defect rates and the Coulomb energy remainder on the sphere},
+\href{https://hexagonmath.org/2612.10339v1}{preprint}, 2026. Verification package, version 1.0.0.
+\doi{10.5281/zenodo.25703556}.
+\bibitem{abf}
+A. Sheffer, B. L\'evy, M. Mogilnitsky and A. Bogomyakov,
+\href{https://www.cs.ubc.ca/~sheffa/papers/abf_plus_plus.pdf}{\emph{ABF++: Fast and robust angle based flattening}},
+ACM Trans. Graph. \textbf{24} (2005), 311--330.
+\bibitem{wen}
+W. Wen, \emph{Global selection of spherical extremal points, grain boundaries and vortices}
+[translated title, in Chinese], preprint, 2026. Revision \texttt{31ec557},
+\href{\wen/S00/paper.md}{S00}, \href{\wen/D1/paper.md}{D1},
+\href{\wen/D2/paper.md}{D2}, \href{\wen/D3/paper.md}{D3}.
+\bibitem{zhou}
+B. Zhou, \emph{The curvature correction to the minimal Riesz and logarithmic energy on the sphere},
+preprint, 2026. \doi{10.5281/zenodo.25728251}.
+\end{thebibliography}
+\endgroup
+\end{document}

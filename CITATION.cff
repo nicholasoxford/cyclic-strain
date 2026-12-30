@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript and identify the version of this verification supplement."
+type: software
+title: "Cyclic compatibility and the strain cost of five- and sevenfold defects"
+version: "1.0.0"
+date-released: 2026-12-30
+doi: "10.5281/zenodo.25800343"
+repository-code: "https://github.com/nicholasoxford/cyclic-strain"
+url: "https://github.com/nicholasoxford/cyclic-strain/releases/tag/v1.0.0"
+license: Apache-2.0
+authors:
+  - family-names: Oxford
+    given-names: Nicholas
+    orcid: "https://orcid.org/0009-0002-1234-468X"
+abstract: "Computer-assisted finite strain estimates for fivefold and sevenfold vertices of triangular meshes. Includes Lean proofs, integer certificates, interval verification and periodic examples."
+keywords:
+  - triangular meshes
+  - elasticity
+  - discrete geometry
+  - Lean
+  - interval arithmetic
